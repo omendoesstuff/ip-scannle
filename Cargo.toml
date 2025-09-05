@@ -1,0 +1,29 @@
+[package]
+name = "rust_ip_scanner"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# enable tokio net and sync features
+tokio = { version = "1.40", features = ["rt-multi-thread", "macros", "time", "net", "sync"] }
+futures = "0.3"
+ipnetwork = "0.18"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+anyhow = "1.0"
+
+# GUI dependencies using Tauri for cross-platform GUI
+# Tauri requires node + frontend assets but we will use egui via eframe for a single-binary GUI
+eframe = "0.22"
+egui = "0.22"
+
+# For concurrent TCP connect
+socket2 = "0.4"
+
+# On Windows eframe/egui may require winapi with the winuser feature enabled
+winapi = { version = "0.3", features = ["winuser"] }
+
+[profile.release]
+opt-level = 3
+split-debuginfo = "packed"
+strip = "symbols"
